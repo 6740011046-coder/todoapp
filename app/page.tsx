@@ -1,32 +1,34 @@
-"use client";
-import { handleBuildComplete } from "next/dist/build/adapter/build-complete";
-import { Content } from "next/font/google"
-import { ChangeEventHandler, useState } from "react"
+"use client"
+import { type ChangeEventHandler, useState } from 'react'
 
-const Indexpage = () => {
-  const [todos, settodos] = useState('')
-  const [todo, settodo] = useState([
-    {id: 1, Content: 'Todo1'},
-    {id: 2, Content: 'Todo2'},
-    {id: 3, Content: 'Todo3'},
+const IndexPage = () => {
+  const [todo, setTodo] = useState('')
+  const [todos, setTodos] = useState([
+    { id: 1, content: 'Todo#1' },
+    { id: 2, content: 'Todo#2' },
+    { id: 3, content: 'Todo#3' },
   ])
 
-const handletodoFormChange :ChangeEventHandler<HTMLInputElement> = (event) =>{
-  settodos(event.target.value)
-
-}
-  const addtodo = () =>{
-    settodo([{id :todo.length+1,Content: todos }, ...todo  ])
+  const handleTodoFormChanged: ChangeEventHandler<HTMLInputElement> = (event) => {
+    setTodo(event.target.value)
   }
-  return(
-   <>
-   {/* <p>{todo}</p> */}
-   <input type="text" onChange={handletodoFormChange} value={todos}/>
-   <button onClick={addtodo}>Add Todo</button>
-   <ul>
-      {todo.map(todo => <li key={todo.id}>{todo.Content}</li>)}
-   </ul>
-   </>
+
+  const addTodo = () => {
+    setTodos([{ id: todos.length + 1, content: todo}, ...todos])
+    setTodo('')
+  }
+
+  return (
+    <>
+      <input type="text" onChange={handleTodoFormChanged} value={todo} />
+      <button onClick={addTodo}>Add Todo</button>
+      <ul>
+        {
+          todos.map(todo => <li key={todo.id}>{todo.content}</li>)
+        }
+      </ul>
+    </>
   )
 }
-export default Indexpage
+
+export default IndexPage
